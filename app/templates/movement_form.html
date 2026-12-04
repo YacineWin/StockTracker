@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Stock movement: {{ product.name }}</h1>
+<p>Current stock: <strong>{{ stock }}</strong></p>
+<form method="post">
+  <label>Type
+    <select name="movement_type" required>
+      <option value="IN">IN (receive)</option>
+      <option value="OUT">OUT (withdraw)</option>
+    </select>
+  </label>
+  <label>Quantity <input type="number" name="quantity" min="1" required></label>
+  <label>Note (optional) <input name="note" maxlength="200"></label>
+  <button type="submit">Record</button>
+</form>
+{% endblock %}

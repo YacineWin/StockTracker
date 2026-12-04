@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Products</h1>
+{% if products %}
+<table>
+  <tr><th>Name</th><th>SKU</th><th>Stock</th><th>Status</th><th>Actions</th></tr>
+  {% for p in products %}
+  <tr>
+    <td>{{ p.name }}</td>
+    <td>{{ p.sku or "-" }}</td>
+    <td>{{ p.stock }}</td>
+    <td>
+      {% if p.stock <= 0 %}<span class="badge out">Out of stock</span>
+      {% elif p.stock <= threshold %}<span class="badge low">Low stock</span>
+      {% else %}<span class="badge ok">OK</span>{% endif %}
+    </td>
+    <td>
+      <a href="{{ url_for('add_movement', product_id=p.id) }}">Stock in/out</a>
+      <form method="post" action="{{ url_for('delete_product', product_id=p.id) }}"
+            onsubmit="return confirm('Delete {{ p.name }} and its history?');">
+        <button type="submit" class="link-danger">Delete</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+<p class="muted">Low-stock threshold: {{ threshold }}</p>
+{% else %}
+<p>No products yet. <a href="{{ url_for('new_product') }}">Add the first one.</a></p>
+{% endif %}
+{% endblock %}

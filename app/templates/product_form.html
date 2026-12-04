@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Add a product</h1>
+<form method="post">
+  <label>Name <input name="name" required maxlength="100"></label>
+  <label>SKU (optional) <input name="sku" maxlength="50"></label>
+  <button type="submit">Save</button>
+</form>
+{% endblock %}

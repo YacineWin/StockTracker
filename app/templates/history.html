@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Movement history</h1>
+{% if movements %}
+<table>
+  <tr><th>Date</th><th>Product</th><th>Type</th><th>Qty</th><th>Note</th></tr>
+  {% for m in movements %}
+  <tr>
+    <td>{{ m.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+    <td>{{ m.name }}</td>
+    <td>{{ m.movement_type }}</td>
+    <td>{{ m.quantity }}</td>
+    <td>{{ m.note or "-" }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<p>No movements recorded yet.</p>
+{% endif %}
+{% endblock %}
